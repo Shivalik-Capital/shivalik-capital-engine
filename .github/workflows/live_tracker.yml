@@ -1,10 +1,10 @@
 name: Shivalik Capital — Daily Live Tracker
 
-# Runs daily at 9:30 PM UTC = 3:00 AM IST (next day)
-# Also allows manual trigger from GitHub Actions tab
+# Automatic daily schedule disabled.
+# Manual trigger remains available from GitHub Actions tab if needed.
 on:
-  schedule:
-    - cron: '30 21 * * 1-5' # 9:30 PM UTC (Mon-Fri) = 3:00 AM IST (Tue-Sat)
+  # schedule:
+  #   - cron: '30 21 * * 1-5'
   workflow_dispatch:
 
 permissions:
