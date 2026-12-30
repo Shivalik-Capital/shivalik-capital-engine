@@ -504,12 +504,12 @@ def build_index_html(chart_data: dict) -> str:
         <div class="chart-grid">
             <div class="chart-container">
                 <h3 class="chart-title">U.S. S&amp;P 500 — 11-Year Equity Growth ($100)</h3>
-                <p class="chart-desc">Bias-corrected T+1 Open net curves (5 bps one-way cost). Combining Q3 Momentum + Q4 VIX-Conditioned Reversal cuts drawdown and lifts Excess Sharpe (0.62 → 0.80).</p>
+                <p class="chart-desc">T+1 Open net curves (5 bps one-way cost). Q4 MR_VIX_Cond earns +16.01%/yr standalone (+16.32%/yr with T-bills on idle cash); 50/50 Blend earns +15.86%/yr and lifts Excess Sharpe (0.62 → 0.80) vs. SPY (+14.20%/yr).</p>
                 <div id="chart_us" style="height:370px;"></div>
             </div>
             <div class="chart-container">
                 <h3 class="chart-title">India Nifty 50 — 11-Year Equity Growth (₹100)</h3>
-                <p class="chart-desc">Pre-tax net curves after 14 bps statutory NSE delivery STT &amp; slippage. Staggered 10-day cross-sectional reversal (MR_XS_K10) recovers cash drag before STCG tax.</p>
+                <p class="chart-desc">Pre-tax net curves after 14 bps statutory NSE STT &amp; slippage (+13.68%/yr MR_XS_K10 vs. +12.24%/yr NIFTYBEES and +10.78%/yr 50/50 Blend). Post-20% STCG tax flips MR_XS_K10 to +10.92%/yr vs. +11.78%/yr passive LTCG.</p>
                 <div id="chart_india" style="height:370px;"></div>
             </div>
         </div>
