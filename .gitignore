@@ -4,3 +4,4 @@ __pycache__/
 *.pyc
 backtest/live_tracker.log
 .DS_Store
+data/cache_daily/

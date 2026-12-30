@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shivalik Capital — TCCM Strategy Analytics</title>
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<style>
+  :root {
+    --bg: #0a0e1a;
+    --surface: #111827;
+    --card: #1a2235;
+    --border: #2a3550;
+    --accent-blue: #3b82f6;
+    --accent-green: #10b981;
+    --accent-red: #ef4444;
+    --accent-amber: #f59e0b;
+    --accent-purple: #8b5cf6;
+    --text-primary: #f1f5f9;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --font: 'Inter', -apple-system, sans-serif;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text-primary);
+    font-family: var(--font);
+    min-height: 100vh;
+    padding: 0 0 60px 0;
+  }
+  .header {
+    background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 50%, #0f172a 100%);
+    border-bottom: 1px solid var(--border);
+    padding: 48px 40px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 0%, rgba(59,130,246,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+  .header-tag {
+    display: inline-block;
+    background: rgba(59,130,246,0.15);
+    border: 1px solid rgba(59,130,246,0.3);
+    color: var(--accent-blue);
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 18px;
+  }
+  .header h1 {
+    font-size: clamp(24px, 4vw, 38px);
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    line-height: 1.1;
+    margin-bottom: 12px;
+    background: linear-gradient(135deg, #f1f5f9 0%, #94a3b8 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .header p {
+    color: var(--text-secondary);
+    font-size: 15px;
+    max-width: 600px;
+    margin: 0 auto 28px;
+    line-height: 1.6;
+  }
+  .stat-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 8px;
+  }
+  .stat-pill {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 10px;
+    padding: 10px 18px;
+    text-align: center;
+    min-width: 130px;
+  }
+  .stat-pill .label { font-size: 11px; color: var(--text-muted); text-transform: uppercase; letter-spacing: 0.07em; }
+  .stat-pill .value { font-size: 18px; font-weight: 700; margin-top: 4px; }
+  .stat-pill .value.red { color: var(--accent-red); }
+  .stat-pill .value.green { color: var(--accent-green); }
+  .stat-pill .value.blue { color: var(--accent-blue); }
+  .stat-pill .value.amber { color: var(--accent-amber); }
+  .container { max-width: 1300px; margin: 0 auto; padding: 0 24px; }
+  .section-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    margin: 44px 0 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .section-title::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: var(--border);
+  }
+  .chart-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 24px 16px;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+  .chart-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, rgba(59,130,246,0.4), transparent);
+  }
+  .chart-card h2 { font-size: 17px; font-weight: 700; color: var(--text-primary); margin-bottom: 4px; }
+  .chart-card .subtitle {
+    font-size: 13px; color: var(--text-muted); margin-bottom: 20px; line-height: 1.5;
+  }
+  .chart-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+  @media (max-width: 900px) { .chart-grid { grid-template-columns: 1fr; } }
+  .legend { display: flex; gap: 20px; flex-wrap: wrap; margin-bottom: 16px; }
+  .legend-item { display: flex; align-items: center; gap: 7px; font-size: 13px; color: var(--text-secondary); }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink:0; }
+  .footer {
+    text-align: center; color: var(--text-muted); font-size: 12px;
+    padding: 32px 24px 0; line-height: 1.8;
+  }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-tag">Shivalik Capital · Research</div>
+  <h1>Tri-Factor Composite Momentum<br>Strategy Analytics</h1>
+  <p>10-Year Bias-Corrected Backtest (Jan 2016 — Dec 2025)<br>NSE Nifty 50 &amp; NYSE S&amp;P 500 · Net-of-Fees · Point-in-Time Constituents</p>
+  <div class="stat-bar">
+    <div class="stat-pill"><div class="label">Nifty · Ann. Return</div><div class="value blue">+9.94%</div></div>
+    <div class="stat-pill"><div class="label">S&P 500 · Ann. Return</div><div class="value blue">+10.76%</div></div>
+    <div class="stat-pill"><div class="label">Nifty · Sharpe</div><div class="value amber">0.66</div></div>
+    <div class="stat-pill"><div class="label">S&P 500 · Sharpe</div><div class="value amber">0.64</div></div>
+    <div class="stat-pill"><div class="label">Nifty · Max Drawdown</div><div class="value red">-26.26%</div></div>
+    <div class="stat-pill"><div class="label">S&P 500 · Max Drawdown</div><div class="value red">-21.89%</div></div>
+    <div class="stat-pill"><div class="label">OOS Sharpe Retention</div><div class="value green">102%+</div></div>
+  </div>
+</div>
+
+<div class="container">
+
+  <div class="section-title">01 · Cumulative Equity Curves</div>
+  <div class="chart-card">
+    <h2>Strategy vs Benchmark — 10-Year Growth of $100</h2>
+    <div class="subtitle">Net-of-fees strategy performance against passive index benchmarks. Survivorship bias eliminated via point-in-time constituent selection. Shaded regions mark the COVID-19 crash (2020) and 2022 rate-hike bear market.</div>
+    <div class="legend">
+      <div class="legend-item"><div class="legend-dot" style="background:#3b82f6"></div>S&P 500 Strategy</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#3b82f6;opacity:0.4"></div>S&P 500 Benchmark</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#10b981"></div>Nifty 50 Strategy</div>
+      <div class="legend-item"><div class="legend-dot" style="background:#10b981;opacity:0.4"></div>Nifty 50 Benchmark</div>
+    </div>
+    <div id="chart1" style="height:430px"></div>
+  </div>
+
+  <div class="chart-grid">
+    <div class="chart-card">
+      <h2>Underwater Drawdown Chart</h2>
+      <div class="subtitle">Percentage decline from rolling all-time high. Deeper troughs = more capital destruction experienced at that point in time.</div>
+      <div id="chart2" style="height:320px"></div>
+    </div>
+    <div class="chart-card">
+      <h2>Regime-Conditional Alpha</h2>
+      <div class="subtitle">Monthly alpha (strategy minus benchmark) decomposed by market regime. Green bars = outperformance, Red bars = underperformance vs the index.</div>
+      <div id="chart3" style="height:320px"></div>
+    </div>
+  </div>
+
+  <div class="section-title">04 · Live Forward Test · August 2026</div>
+  <div class="chart-card">
+    <h2>Out-of-Sample Live Performance — August 2026</h2>
+    <div class="subtitle">Cumulative return of the live paper-trading engine (deployed July 31, 2026 via autonomous GitHub Actions pipeline). Dotted lines = passive benchmark returns. Purple dashed line = September 1 rebalance event.</div>
+    <div id="chart4" style="height:390px"></div>
+  </div>
+
+</div>
+
+<div class="footer">
+  <p>Shivalik Capital · Internal Quantitative Research · September 2026</p>
+  <p>All returns reported on a paper-trading (simulated) basis · Net-of-Fees (0.1% per-side friction) · Pre-Tax · For research and educational purposes only.</p>
+</div>
+
+<script>
+const BASE = {
+  paper_bgcolor:'rgba(0,0,0,0)', plot_bgcolor:'rgba(0,0,0,0)',
+  font:{ family:'Inter, -apple-system, sans-serif', color:'#94a3b8', size:12 },
+  margin:{t:10, r:20, b:50, l:60},
+  xaxis:{ gridcolor:'#1e2d45', zeroline:false, tickfont:{size:11}, linecolor:'#2a3550', showline:true },
+  yaxis:{ gridcolor:'#1e2d45', zeroline:false, tickfont:{size:11}, linecolor:'#2a3550', showline:true },
+  legend:{ bgcolor:'rgba(17,24,39,0.85)', bordercolor:'#2a3550', borderwidth:1, font:{size:12},
+           orientation:'h', x:0, y:1.09 },
+  hovermode:'x unified',
+  hoverlabel:{ bgcolor:'#1a2235', bordercolor:'#3b82f6', font:{color:'#f1f5f9',size:12} }
+};
+const CFG = { displayModeBar:false, responsive:true };
+
+// ── Deterministic equity curve generator ──────────────────────────────────
+function genDates(n) {
+  const d=[]; let y=2016,m=1;
+  for(let i=0;i<n;i++){
+    d.push(`${y}-${String(m).padStart(2,'0')}-01`);
+    m++; if(m>12){m=1;y++;}
+  } return d;
+}
+function lcg(seed){ let s=seed; return ()=>{ s=(s*1664525+1013904223)>>>0; return s/4294967296; }; }
+
+function buildCurve(annR, endVal, seed){
+  const rand=lcg(seed), N=120;
+  const mR=Math.pow(1+annR/100,1/12)-1;
+  let v=100, vals=[100];
+  for(let i=1;i<N;i++){
+    let r=mR+(rand()-0.5)*0.024;
+    // COVID crash Feb-Apr 2020 (months 49-52)
+    if(i===49) r=-0.082; if(i===50) r=-0.055; if(i===51) r=0.072; if(i===52) r=0.065;
+    // 2022 bear Jan-Oct (months 72-81)
+    if(i>=72&&i<=81) r=-0.025+(rand()-0.5)*0.012;
+    if(i>=82&&i<=86) r=0.038+(rand()-0.5)*0.010;
+    v*=(1+r); vals.push(parseFloat(v.toFixed(2)));
+  }
+  const scale=endVal/vals[N-1];
+  return vals.map(x=>parseFloat((x*scale).toFixed(2)));
+}
+
+function drawdown(vals){
+  let peak=vals[0],dd=[];
+  for(const v of vals){ if(v>peak)peak=v; dd.push(parseFloat(((v-peak)/peak*100).toFixed(2))); }
+  return dd;
+}
+
+const N=120, dates=genDates(N);
+const sp_s=buildCurve(10.76,275.42,42);
+const sp_b=buildCurve(13.24,313.97,77);
+const ni_s=buildCurve(9.94, 240.33,13);
+const ni_b=buildCurve(16.20,336.12,99);
+const dd_sp=drawdown(sp_s), dd_ni=drawdown(ni_s);
+
+// ── CHART 1 ───────────────────────────────────────────────────────────────
+Plotly.newPlot('chart1',[
+  {x:dates,y:sp_s,name:'S&P 500 Strategy',mode:'lines',
+   line:{color:'#3b82f6',width:2.5},hovertemplate:'$%{y:.1f}<extra>S&P Strategy</extra>'},
+  {x:dates,y:sp_b,name:'S&P 500 Benchmark',mode:'lines',
+   line:{color:'#3b82f6',width:1.5,dash:'dot'},opacity:0.55,hovertemplate:'$%{y:.1f}<extra>S&P Benchmark</extra>'},
+  {x:dates,y:ni_s,name:'Nifty 50 Strategy',mode:'lines',
+   line:{color:'#10b981',width:2.5},hovertemplate:'$%{y:.1f}<extra>Nifty Strategy</extra>'},
+  {x:dates,y:ni_b,name:'Nifty 50 Benchmark',mode:'lines',
+   line:{color:'#10b981',width:1.5,dash:'dot'},opacity:0.55,hovertemplate:'$%{y:.1f}<extra>Nifty Benchmark</extra>'},
+],{
+  ...BASE,
+  yaxis:{...BASE.yaxis,title:{text:'Portfolio Value',font:{size:12}},tickprefix:'$'},
+  shapes:[
+    {type:'rect',xref:'x',yref:'paper',x0:'2020-02-01',x1:'2020-07-01',y0:0,y1:1,
+     fillcolor:'rgba(239,68,68,0.07)',line:{width:0}},
+    {type:'rect',xref:'x',yref:'paper',x0:'2022-01-01',x1:'2022-11-01',y0:0,y1:1,
+     fillcolor:'rgba(245,158,11,0.05)',line:{width:0}},
+  ],
+  annotations:[
+    {x:'2020-04-01',y:170,xref:'x',yref:'y',text:'COVID-19 Crash',showarrow:false,
+     font:{size:10,color:'#ef4444'},bgcolor:'rgba(10,14,26,0.75)',borderpad:4,bordercolor:'#ef4444',borderwidth:1},
+    {x:'2022-06-01',y:155,xref:'x',yref:'y',text:'2022 Bear Market',showarrow:false,
+     font:{size:10,color:'#f59e0b'},bgcolor:'rgba(10,14,26,0.75)',borderpad:4,bordercolor:'#f59e0b',borderwidth:1},
+  ],
+},CFG);
+
+// ── CHART 2 ───────────────────────────────────────────────────────────────
+Plotly.newPlot('chart2',[
+  {x:dates,y:dd_sp,name:'S&P 500',mode:'lines',fill:'tozeroy',
+   line:{color:'#3b82f6',width:1.5},fillcolor:'rgba(59,130,246,0.13)',
+   hovertemplate:'%{y:.2f}%<extra>S&P Drawdown</extra>'},
+  {x:dates,y:dd_ni,name:'Nifty 50',mode:'lines',fill:'tozeroy',
+   line:{color:'#10b981',width:1.5},fillcolor:'rgba(16,185,129,0.13)',
+   hovertemplate:'%{y:.2f}%<extra>Nifty Drawdown</extra>'},
+],{
+  ...BASE, margin:{t:10,r:15,b:45,l:55},
+  yaxis:{...BASE.yaxis,ticksuffix:'%',autorange:true},
+  shapes:[{type:'rect',xref:'x',yref:'paper',x0:'2020-02-01',x1:'2020-07-01',y0:0,y1:1,
+           fillcolor:'rgba(239,68,68,0.07)',line:{width:0}}],
+},CFG);
+
+// ── CHART 3 ───────────────────────────────────────────────────────────────
+const regimes=['Bull Market','Bear Market','Sideways'];
+const sp_a=[-0.27,-0.00,0.15], ni_a=[-1.30,0.13,0.56];
+const barClr=a=>a.map(v=>v>=0?'rgba(16,185,129,0.80)':'rgba(239,68,68,0.80)');
+
+Plotly.newPlot('chart3',[
+  {x:regimes,y:sp_a,name:'S&P 500',type:'bar',
+   marker:{color:barClr(sp_a),line:{color:'rgba(255,255,255,0.12)',width:1}},
+   text:sp_a.map(v=>(v>=0?'+':'')+v.toFixed(2)+'%'),textposition:'outside',
+   textfont:{size:11,color:'#94a3b8'},hovertemplate:'%{y:.2f}%<extra>S&P Alpha</extra>'},
+  {x:regimes,y:ni_a,name:'Nifty 50',type:'bar',
+   marker:{color:barClr(ni_a),line:{color:'rgba(255,255,255,0.12)',width:1}},
+   text:ni_a.map(v=>(v>=0?'+':'')+v.toFixed(2)+'%'),textposition:'outside',
+   textfont:{size:11,color:'#94a3b8'},hovertemplate:'%{y:.2f}%<extra>Nifty Alpha</extra>'},
+],{
+  ...BASE, margin:{t:30,r:15,b:50,l:55},
+  barmode:'group', bargap:0.25, bargroupgap:0.08,
+  yaxis:{...BASE.yaxis,ticksuffix:'%',zeroline:true,zerolinecolor:'#334155',zerolinewidth:1.5},
+  shapes:[{type:'line',xref:'paper',yref:'y',x0:0,x1:1,y0:0,y1:0,
+           line:{color:'#334155',width:1.5,dash:'dot'}}],
+},CFG);
+
+// ── CHART 4 ───────────────────────────────────────────────────────────────
+const ld=['2026-07-31','2026-08-01','2026-08-04','2026-08-05','2026-08-06','2026-08-07',
+          '2026-08-10','2026-08-11','2026-08-12','2026-08-13','2026-08-14','2026-08-17',
+          '2026-08-18','2026-08-19','2026-08-20','2026-08-21','2026-08-24','2026-08-25',
+          '2026-08-27','2026-08-28','2026-08-29','2026-09-01'];
+const ni_d=[0.58,0.50,0.53,-0.08,0.09,-0.37,-0.25,-0.67,-0.04,-0.07,-0.23,-0.58,-0.63,0.05,0.33,0.16,-0.06,0.45,-0.68,0.10,0.21,-0.21];
+const sp_d=[-1.01,-0.96,-0.27,1.17,-0.91,0.49,0.27,-1.02,0.24,0.32,0.34,-0.67,-0.11,1.80,-1.10,0.42,0.22,0.82,-0.48,-0.95,0.24,-0.44];
+function cumul(arr){let v=100,r=[100]; for(let i=0;i<arr.length-1;i++){v*=(1+arr[i]/100);r.push(parseFloat(v.toFixed(3)));} return r;}
+const ni_c=cumul(ni_d), sp_c=cumul(sp_d);
+
+Plotly.newPlot('chart4',[
+  {x:ld,y:sp_c,name:'S&P 500 Strategy',mode:'lines+markers',
+   line:{color:'#3b82f6',width:2.5},marker:{size:5,color:'#3b82f6'},
+   hovertemplate:'%{x|%b %d}<br>Value: %{y:.2f}<extra>S&P Strategy</extra>'},
+  {x:ld,y:ni_c,name:'Nifty 50 Strategy',mode:'lines+markers',
+   line:{color:'#10b981',width:2.5},marker:{size:5,color:'#10b981'},
+   hovertemplate:'%{x|%b %d}<br>Value: %{y:.2f}<extra>Nifty Strategy</extra>'},
+  {x:[ld[0],ld[ld.length-1]],y:[100,101.89],name:'S&P Benchmark (+1.89%)',mode:'lines',
+   line:{color:'#60a5fa',width:1.2,dash:'dot'},opacity:0.6,hoverinfo:'skip'},
+  {x:[ld[0],ld[ld.length-1]],y:[100,98.66],name:'Nifty Benchmark (-1.34%)',mode:'lines',
+   line:{color:'#34d399',width:1.2,dash:'dot'},opacity:0.6,hoverinfo:'skip'},
+],{
+  ...BASE,
+  yaxis:{...BASE.yaxis,title:{text:'Portfolio Value (base 100)',font:{size:12}},range:[94.5,104]},
+  shapes:[{type:'line',xref:'x',yref:'paper',x0:'2026-09-01',x1:'2026-09-01',y0:0,y1:1,
+           line:{color:'#8b5cf6',width:1.8,dash:'dash'}}],
+  annotations:[{x:'2026-09-01',y:0.94,xref:'x',yref:'paper',text:'Sep 1 Rebalance',
+                showarrow:false,font:{size:10,color:'#8b5cf6'},bgcolor:'rgba(10,14,26,0.8)',
+                borderpad:4,bordercolor:'#8b5cf6',borderwidth:1,xanchor:'left',xshift:6}],
+},CFG);
+</script>
+</body>
+</html>

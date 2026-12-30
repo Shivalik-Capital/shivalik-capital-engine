@@ -1,0 +1,170 @@
+
+================================================================================
+EMPIRICAL MICROSTRUCTURE DIAGNOSTICS: NIFTY (2016-2026)
+================================================================================
+Building point-in-time constituent mask...
+Estimating rolling 60d betas & residual returns...
+
+--- H1: Formation/Holding Horizon & Overnight Gap (Close vs T+1 Open) ---
+market          signal  formation_k  hold_h           exec  losers_bps  losers_t  lmw_bps  lmw_t  lmw_p  n_days
+ nifty Market Residual            1       1 close_to_close        5.15      1.96     3.71   1.65   0.10    2698
+ nifty Market Residual            1       1      next_open      -11.88     -5.37     5.10   2.44   0.01    2698
+ nifty Market Residual            1       5 close_to_close       33.92      3.50    15.73   3.14   0.00    2698
+ nifty Market Residual            1       5      next_open       16.83      1.87    17.13   3.47   0.00    2698
+ nifty Market Residual            1      10 close_to_close       65.60      3.60    21.40   2.93   0.00    2698
+ nifty Market Residual            1      10      next_open       48.30      2.75    22.57   3.14   0.00    2698
+ nifty Market Residual            1      21 close_to_close      131.73      3.35    23.16   2.29   0.02    2687
+ nifty Market Residual            1      21      next_open      114.42      2.96    24.63   2.46   0.01    2687
+ nifty Market Residual            5       1 close_to_close        5.21      1.92     3.98   1.62   0.11    2698
+ nifty Market Residual            5       1      next_open      -12.30     -5.36     0.37   0.17   0.87    2698
+ nifty Market Residual            5       5 close_to_close       33.53      3.11    15.06   1.74   0.08    2698
+ nifty Market Residual            5       5      next_open       15.87      1.56    11.32   1.35   0.18    2698
+ nifty Market Residual            5      10 close_to_close       70.17      3.46    26.68   2.01   0.04    2698
+ nifty Market Residual            5      10      next_open       52.39      2.66    22.86   1.74   0.08    2698
+ nifty Market Residual            5      21 close_to_close      142.52      3.31    40.18   2.12   0.03    2687
+ nifty Market Residual            5      21      next_open      124.58      2.94    36.42   1.94   0.05    2687
+ nifty Market Residual           21       1 close_to_close        8.90      3.17     5.40   2.05   0.04    2698
+ nifty Market Residual           21       1      next_open       -8.05     -3.34     3.65   1.50   0.13    2698
+ nifty Market Residual           21       5 close_to_close       38.62      3.40    14.85   1.60   0.11    2698
+ nifty Market Residual           21       5      next_open       21.56      2.00    13.06   1.45   0.15    2698
+ nifty Market Residual           21      10 close_to_close       79.78      3.68    36.15   2.32   0.02    2698
+ nifty Market Residual           21      10      next_open       62.45      2.96    34.07   2.22   0.03    2698
+ nifty Market Residual           21      21 close_to_close      172.16      3.65    96.28   3.09   0.00    2687
+ nifty Market Residual           21      21      next_open      154.63      3.33    94.17   3.04   0.00    2687
+
+--- H2: CGW (1993) vs Medhat-Schmeling (2022) Volume Conditioning (T+1 Open) ---
+market  k  h      exec             bucket  mean_bps  t_nw  p_nw  n_days
+ nifty  1  1 next_open       LowVol_Loser     -9.41 -3.07  0.00    2503
+ nifty  1  1 next_open      HighVol_Loser    -11.71 -4.34  0.00    2676
+ nifty  1  1 next_open HiMinusLoVol_Loser     -4.26 -1.22  0.22    2482
+ nifty  1  1 next_open         LMW_LowVol      1.78  0.42  0.67    2027
+ nifty  1  1 next_open        LMW_HighVol      4.74  1.67  0.10    2675
+ nifty  1  1 next_open   LMW_HiMinusLoVol      1.07  0.21  0.83    2016
+ nifty  1  5 next_open       LowVol_Loser      9.67  0.87  0.38    2503
+ nifty  1  5 next_open      HighVol_Loser     14.79  1.49  0.14    2676
+ nifty  1  5 next_open HiMinusLoVol_Loser      3.19  0.37  0.71    2482
+ nifty  1  5 next_open         LMW_LowVol     -6.83 -0.65  0.52    2027
+ nifty  1  5 next_open        LMW_HighVol     10.14  1.38  0.17    2675
+ nifty  1  5 next_open   LMW_HiMinusLoVol     12.68  0.93  0.35    2016
+ nifty  5  5 next_open       LowVol_Loser     14.76  1.34  0.18    2569
+ nifty  5  5 next_open      HighVol_Loser     14.68  1.37  0.17    2662
+ nifty  5  5 next_open HiMinusLoVol_Loser     -0.61 -0.07  0.95    2533
+ nifty  5  5 next_open         LMW_LowVol     15.03  1.35  0.18    2098
+ nifty  5  5 next_open        LMW_HighVol     -1.40 -0.14  0.89    2659
+ nifty  5  5 next_open   LMW_HiMinusLoVol    -12.16 -0.79  0.43    2077
+ nifty  5 10 next_open       LowVol_Loser     36.76  1.78  0.07    2569
+ nifty  5 10 next_open      HighVol_Loser     48.18  2.34  0.02    2662
+ nifty  5 10 next_open HiMinusLoVol_Loser     11.78  0.76  0.44    2533
+ nifty  5 10 next_open         LMW_LowVol     22.41  1.33  0.18    2098
+ nifty  5 10 next_open        LMW_HighVol     12.43  0.85  0.40    2659
+ nifty  5 10 next_open   LMW_HiMinusLoVol     -4.07 -0.19  0.85    2077
+ nifty 21 21 next_open       LowVol_Loser    143.67  2.85  0.00    2561
+ nifty 21 21 next_open      HighVol_Loser    155.26  3.14  0.00    2640
+ nifty 21 21 next_open HiMinusLoVol_Loser     18.32  0.46  0.65    2514
+ nifty 21 21 next_open         LMW_LowVol     55.08  1.28  0.20    2277
+ nifty 21 21 next_open        LMW_HighVol     71.83  1.76  0.08    2637
+ nifty 21 21 next_open   LMW_HiMinusLoVol    -11.40 -0.21  0.83    2245
+
+--- H3: Nagel (2012) VIX Regime Conditioning (T+1 Open) ---
+market  k  h           regime  losers_bps  losers_t  lmw_bps  lmw_t  lmw_p  n_days
+ nifty  1  5   Low VIX (<33%)        4.40      0.41    10.06   1.50   0.13    1029
+ nifty  1  5 Mid VIX (33-67%)       20.07      1.38     6.11   0.75   0.46     832
+ nifty  1  5  High VIX (>67%)       28.88      1.45    36.75   3.60   0.00     837
+ nifty  5  5   Low VIX (<33%)        4.53      0.36     5.87   0.57   0.57    1029
+ nifty  5  5 Mid VIX (33-67%)        3.81      0.25   -19.47  -1.55   0.12     832
+ nifty  5  5  High VIX (>67%)       41.81      1.84    48.62   2.69   0.01     837
+ nifty  5 10   Low VIX (<33%)       25.61      1.15     4.44   0.26   0.79    1029
+ nifty  5 10 Mid VIX (33-67%)       44.11      1.42   -17.66  -0.83   0.41     832
+ nifty  5 10  High VIX (>67%)       93.53      2.21    85.79   3.32   0.00     837
+ nifty 21 21   Low VIX (<33%)      106.71      1.86    81.99   2.26   0.02    1029
+ nifty 21 21 Mid VIX (33-67%)      210.20      2.98   169.66   3.27   0.00     823
+ nifty 21 21  High VIX (>67%)      158.93      2.07    34.77   0.63   0.53     835
+
+--- H4: Ornstein-Uhlenbeck Residual Half-Life Summary ---
+Mean-reverting stock-days (0.01 < b < 0.98): 99.92%
+Half-Life (days): mean=6.37, median=5.31, 25th=3.51, 75th=8.16
+
+================================================================================
+EMPIRICAL MICROSTRUCTURE DIAGNOSTICS: SP500 (2016-2026)
+================================================================================
+Building point-in-time constituent mask...
+Estimating rolling 60d betas & residual returns...
+
+--- H1: Formation/Holding Horizon & Overnight Gap (Close vs T+1 Open) ---
+market          signal  formation_k  hold_h           exec  losers_bps  losers_t  lmw_bps  lmw_t  lmw_p  n_days
+ sp500 Market Residual            1       1 close_to_close        6.28      2.22     1.67   0.78   0.43    2754
+ sp500 Market Residual            1       1      next_open        1.62      0.79     1.70   0.97   0.33    2754
+ sp500 Market Residual            1       5 close_to_close       34.37      3.05     7.92   1.54   0.12    2754
+ sp500 Market Residual            1       5      next_open       29.75      2.86     8.04   1.54   0.12    2754
+ sp500 Market Residual            1      10 close_to_close       68.79      3.36    15.14   2.22   0.03    2753
+ sp500 Market Residual            1      10      next_open       64.10      3.26    15.08   2.19   0.03    2753
+ sp500 Market Residual            1      21 close_to_close      136.66      3.51    16.96   1.87   0.06    2742
+ sp500 Market Residual            1      21      next_open      131.93      3.45    16.93   1.84   0.07    2742
+ sp500 Market Residual            5       1 close_to_close        7.32      2.50     3.25   1.34   0.18    2754
+ sp500 Market Residual            5       1      next_open        1.52      0.73     1.50   0.82   0.41    2754
+ sp500 Market Residual            5       5 close_to_close       38.55      3.13    15.21   1.69   0.09    2754
+ sp500 Market Residual            5       5      next_open       32.70      2.88    13.38   1.56   0.12    2754
+ sp500 Market Residual            5      10 close_to_close       66.01      3.15    13.89   1.22   0.22    2753
+ sp500 Market Residual            5      10      next_open       60.17      3.00    11.99   1.09   0.27    2753
+ sp500 Market Residual            5      21 close_to_close      142.56      3.53    29.39   1.70   0.09    2742
+ sp500 Market Residual            5      21      next_open      136.66      3.45    27.54   1.62   0.11    2742
+ sp500 Market Residual           21       1 close_to_close        6.98      2.28     2.31   0.92   0.36    2754
+ sp500 Market Residual           21       1      next_open        0.94      0.45    -0.65  -0.35   0.73    2754
+ sp500 Market Residual           21       5 close_to_close       36.50      2.88    11.21   1.22   0.22    2754
+ sp500 Market Residual           21       5      next_open       30.38      2.61     8.09   0.93   0.35    2754
+ sp500 Market Residual           21      10 close_to_close       67.56      3.07    12.45   0.89   0.37    2753
+ sp500 Market Residual           21      10      next_open       61.54      2.91     9.45   0.69   0.49    2753
+ sp500 Market Residual           21      21 close_to_close      143.55      3.32    28.04   1.07   0.29    2742
+ sp500 Market Residual           21      21      next_open      137.39      3.25    24.93   0.96   0.34    2742
+
+--- H2: CGW (1993) vs Medhat-Schmeling (2022) Volume Conditioning (T+1 Open) ---
+market  k  h      exec             bucket  mean_bps  t_nw  p_nw  n_days
+ sp500  1  1 next_open       LowVol_Loser      1.21  0.59  0.56    2754
+ sp500  1  1 next_open      HighVol_Loser      2.59  1.29  0.20    2754
+ sp500  1  1 next_open HiMinusLoVol_Loser      1.38  1.18  0.24    2754
+ sp500  1  1 next_open         LMW_LowVol     -0.57 -0.33  0.74    2754
+ sp500  1  1 next_open        LMW_HighVol      3.54  2.09  0.04    2754
+ sp500  1  1 next_open   LMW_HiMinusLoVol      4.12  2.80  0.01    2754
+ sp500  1  5 next_open       LowVol_Loser     27.49  2.71  0.01    2754
+ sp500  1  5 next_open      HighVol_Loser     30.74  3.06  0.00    2754
+ sp500  1  5 next_open HiMinusLoVol_Loser      3.25  0.96  0.34    2754
+ sp500  1  5 next_open         LMW_LowVol      2.39  0.46  0.64    2754
+ sp500  1  5 next_open        LMW_HighVol     11.05  2.22  0.03    2754
+ sp500  1  5 next_open   LMW_HiMinusLoVol      8.66  2.13  0.03    2754
+ sp500  5  5 next_open       LowVol_Loser     27.24  2.43  0.01    2754
+ sp500  5  5 next_open      HighVol_Loser     33.40  3.07  0.00    2754
+ sp500  5  5 next_open HiMinusLoVol_Loser      6.16  1.38  0.17    2754
+ sp500  5  5 next_open         LMW_LowVol      7.08  0.89  0.37    2754
+ sp500  5  5 next_open        LMW_HighVol     15.63  1.90  0.06    2754
+ sp500  5  5 next_open   LMW_HiMinusLoVol      8.54  1.46  0.14    2754
+ sp500  5 10 next_open       LowVol_Loser     52.98  2.57  0.01    2753
+ sp500  5 10 next_open      HighVol_Loser     61.90  3.22  0.00    2753
+ sp500  5 10 next_open HiMinusLoVol_Loser      8.92  1.19  0.24    2753
+ sp500  5 10 next_open         LMW_LowVol      1.11  0.10  0.92    2753
+ sp500  5 10 next_open        LMW_HighVol     16.06  1.56  0.12    2753
+ sp500  5 10 next_open   LMW_HiMinusLoVol     14.95  1.70  0.09    2753
+ sp500 21 21 next_open       LowVol_Loser    122.84  2.71  0.01    2742
+ sp500 21 21 next_open      HighVol_Loser    132.07  3.27  0.00    2742
+ sp500 21 21 next_open HiMinusLoVol_Loser      9.24  0.49  0.63    2742
+ sp500 21 21 next_open         LMW_LowVol      6.76  0.22  0.82    2742
+ sp500 21 21 next_open        LMW_HighVol     33.31  1.43  0.15    2742
+ sp500 21 21 next_open   LMW_HiMinusLoVol     26.54  1.17  0.24    2742
+
+--- H3: Nagel (2012) VIX Regime Conditioning (T+1 Open) ---
+market  k  h           regime  losers_bps  losers_t  lmw_bps  lmw_t  lmw_p  n_days
+ sp500  1  5   Low VIX (<33%)       20.48      2.40     1.65   0.32   0.75    1126
+ sp500  1  5 Mid VIX (33-67%)       33.52      2.45    12.25   1.47   0.14     758
+ sp500  1  5  High VIX (>67%)       38.48      1.43    12.65   0.98   0.33     870
+ sp500  5  5   Low VIX (<33%)       19.49      2.10    -3.64  -0.45   0.65    1126
+ sp500  5  5 Mid VIX (33-67%)       38.86      2.59    19.30   1.62   0.11     758
+ sp500  5  5  High VIX (>67%)       44.42      1.52    30.25   1.41   0.16     870
+ sp500  5 10   Low VIX (<33%)       34.31      2.02   -14.05  -1.06   0.29    1126
+ sp500  5 10 Mid VIX (33-67%)       65.24      2.45    15.81   0.95   0.34     758
+ sp500  5 10  High VIX (>67%)       89.27      1.86    42.42   2.00   0.05     869
+ sp500 21 21   Low VIX (<33%)      108.76      2.63    38.54   1.14   0.25    1126
+ sp500 21 21 Mid VIX (33-67%)       88.31      1.48    -6.32  -0.17   0.86     756
+ sp500 21 21  High VIX (>67%)      218.02      2.61    34.59   0.78   0.43     860
+
+--- H4: Ornstein-Uhlenbeck Residual Half-Life Summary ---
+Mean-reverting stock-days (0.01 < b < 0.98): 98.86%
+Half-Life (days): mean=6.54, median=5.51, 25th=3.61, 75th=8.37
